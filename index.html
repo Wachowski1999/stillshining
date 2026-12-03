@@ -27,7 +27,7 @@
 
 <style>
 /* layout: four full-screen stops that snap one scroll at a time:
-   intro (video) -> parking -> stefan's bar -> das zimmer.
+   intro (video) -> parking -> stefan's -> das zimmer.
    palette is taken from the instagram feed: night-black, laser red, red wall, teal wall, ice grey. */
 @font-face {
   font-family: "Archivo";
@@ -544,7 +544,7 @@ canvas.confetti { position: absolute; inset: 0; width: 100%; height: 100%; point
 
 <nav class="rail" aria-label="stops">
   <a href="#intro" aria-label="intro" aria-current="true"></a>
-  <a href="#bar" aria-label="stefan's bar"></a>
+  <a href="#bar" aria-label="stefan's"></a>
   <a href="#club" aria-label="das zimmer"></a>
   <a href="#arrive" aria-label="getting there"></a>
 </nav>
@@ -572,7 +572,7 @@ canvas.confetti { position: absolute; inset: 0; width: 100%; height: 100%; point
         <span>05.12</span>
       </p>
     </div>
-    <a class="hint" id="hint" href="#bar" aria-label="next: stefan's bar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="hint" id="hint" href="#bar" aria-label="next: stefan's"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
 
   <section class="stop pic bar" id="bar">
@@ -580,7 +580,7 @@ canvas.confetti { position: absolute; inset: 0; width: 100%; height: 100%; point
     <p class="eyebrow"><b>1</b> / 2</p>
     <div>
       <h2>act I&nbsp; //&nbsp; soirée privée</h2>
-      <p class="name">stefan's bar</p>
+      <p class="name">stefan's</p>
       <div class="facts">
         <p class="strong">mannheim</p>
         <p>closed event · fri, 04.12.2026</p>
@@ -668,7 +668,7 @@ canvas.confetti { position: absolute; inset: 0; width: 100%; height: 100%; point
           <div>
             <div class="facts">
               <p class="label">where the bar is</p>
-              <p class="strong">stefan's bar</p>
+              <p class="strong">stefan's</p>
               <p class="addr"><span class="nw">berliner str. 17,</span> <span class="nw">68161 mannheim</span></p>
             </div>
             <div class="btns">
@@ -678,7 +678,7 @@ canvas.confetti { position: absolute; inset: 0; width: 100%; height: 100%; point
         </div>
       </div>
     </div>
-    <div class="nx"><a id="back" href="#bar">back to stefan's bar ↑</a></div>
+    <div class="nx"><a id="back" href="#bar">back to stefan's ↑</a></div>
   </section>
 </main>
 
@@ -726,7 +726,7 @@ canvas.confetti { position: absolute; inset: 0; width: 100%; height: 100%; point
   var stops = Array.prototype.slice.call(document.querySelectorAll('.stop'));
   if ('IntersectionObserver' in window) {
     var back = document.getElementById('back');
-    var names = { bar: "stefan's bar", club: 'das zimmer' };
+    var names = { bar: "stefan's", club: 'das zimmer' };
     var atArrive = false, locked = false;
     function setBack(id) {
       if (!back) return;

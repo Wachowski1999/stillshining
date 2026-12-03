@@ -468,6 +468,34 @@ canvas.confetti { position: absolute; inset: 0; width: 100%; height: 100%; point
     linear-gradient(to bottom, rgba(9, 12, 17, 0) 22%, rgba(9, 12, 17, .85) 58%, var(--ink) 100%);
 }
 
+/* ---------- 4 kø:lab: main act ---------- */
+.kolab .art::before { background: repeating-linear-gradient(90deg, var(--teal-2) 0 .4rem, transparent .4rem 1.8rem); }
+.kolab .art::after {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(43, 86, 99, .55), transparent 60%),
+    linear-gradient(to bottom, rgba(9, 12, 17, 0) 22%, rgba(9, 12, 17, .85) 58%, var(--ink) 100%);
+}
+.kolab .name, .host .name { margin-bottom: .6rem; }
+.kolab .note, .host .note { margin-top: 0; }
+/* 5 alejandrø: host, laser stripes in ice */
+.host .art::before { background: repeating-linear-gradient(90deg, var(--ice) 0 .25rem, transparent .25rem 1.8rem); opacity: .35; }
+.host .art::after {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(211, 222, 227, .22), transparent 60%),
+    linear-gradient(to bottom, rgba(9, 12, 17, 0) 22%, rgba(9, 12, 17, .85) 58%, var(--ink) 100%);
+}
+.sp {
+  display: block;
+  width: 100%;
+  height: 352px;
+  margin-top: 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+}
+/* spotify only renders 352px (full) or 152px (compact): pick the one that fits */
+@media (max-height: 820px) { .sp { height: 152px; } }
+
 /* ---------- progress rail ---------- */
 .rail {
   position: fixed;
@@ -547,6 +575,8 @@ canvas.confetti { position: absolute; inset: 0; width: 100%; height: 100%; point
   <a href="#bar" aria-label="stefan's"></a>
   <a href="#club" aria-label="das zimmer"></a>
   <a href="#arrive" aria-label="getting there"></a>
+  <a href="#kolab" aria-label="kø:lab"></a>
+  <a href="#host" aria-label="alejandrø"></a>
 </nav>
 
 <main>
@@ -679,6 +709,36 @@ canvas.confetti { position: absolute; inset: 0; width: 100%; height: 100%; point
       </div>
     </div>
     <div class="nx"><a id="back" href="#bar">back to stefan's ↑</a></div>
+  </section>
+
+  <section class="stop club kolab" id="kolab">
+    <div class="art" aria-hidden="true"></div>
+    <p class="eyebrow"><b>main act</b></p>
+    <div>
+      <h2>berlin&nbsp; //&nbsp; hard techno</h2>
+      <p class="name">kø:lab</p>
+      <p class="note">kerem &amp; kubi from berlin: hard techno with distorted vocals, breakbeats and euphoric old-school rave energy. producing together since 2020, known for wild back2back sets.</p>
+      <iframe class="sp" title="kø:lab on spotify" src="https://open.spotify.com/embed/artist/14HsByUX40hG0DvFDVT8pa?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <div class="btns">
+        <a class="btn solid" href="https://shop.paylogic.com/faebbf016c2b4e58a4bac96d8a6a0fd0/" target="_blank" rel="noopener noreferrer">tickets ↗</a>
+        <a class="btn" href="https://open.spotify.com/artist/14HsByUX40hG0DvFDVT8pa" target="_blank" rel="noopener noreferrer">spotify ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop club host" id="host">
+    <div class="art" aria-hidden="true"></div>
+    <p class="eyebrow"><b>host</b></p>
+    <div>
+      <h2>mannheim&nbsp; //&nbsp; powertrance</h2>
+      <p class="name">alejandrø</p>
+      <p class="note">spanish-born, rooted in germany's techno scene. supported by vintage culture, ferry corsten, mika heggemann, david löhlein and fumi. played hive festival, sesh x else, ritter butzke and gotec.</p>
+      <iframe class="sp" title="alejandrø on spotify" src="https://open.spotify.com/embed/artist/2BQUuySnRDqpQq5Xn7oA4i?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <div class="btns">
+        <a class="btn solid" href="https://open.spotify.com/artist/2BQUuySnRDqpQq5Xn7oA4i" target="_blank" rel="noopener noreferrer">spotify ↗</a>
+        <a class="btn" href="https://soundcloud.com/alejandroooooooo" target="_blank" rel="noopener noreferrer">soundcloud ↗</a>
+      </div>
+    </div>
   </section>
 </main>
 

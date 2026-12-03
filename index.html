@@ -58,8 +58,13 @@
   --mono: "Fira Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --gutter: 1.25rem;
   --rail: 1.1rem;
+  /* height of safari's collapsible toolbars: stops are as tall as the largest viewport (no resize, no jump),
+     and their content keeps clear of the toolbar area */
+  --bar: 0px;
   color-scheme: dark;
 }
+
+@supports (height: 100lvh) { :root { --bar: calc(100lvh - 100svh); } }
 
 * { box-sizing: border-box; }
 html {
@@ -95,8 +100,7 @@ body {
   position: relative;
   isolation: isolate;
   min-height: 100vh;
-  min-height: 100svh;
-  min-height: 100dvh;
+  min-height: 100lvh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -104,7 +108,7 @@ body {
   scroll-snap-align: start;
   scroll-snap-stop: always;
   padding-top: max(1.5rem, env(safe-area-inset-top, 0px));
-  padding-bottom: max(1.75rem, calc(1rem + env(safe-area-inset-bottom, 0px)));
+  padding-bottom: calc(max(1.75rem, calc(1rem + env(safe-area-inset-bottom, 0px))) + var(--bar));
   padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
   padding-right: max(calc(var(--gutter) + var(--rail)), env(safe-area-inset-right, 0px));
   overflow: hidden;
@@ -183,13 +187,13 @@ h2 {
 @media (hover: hover) { .btn.solid:hover { background: var(--white); border-color: var(--white); color: var(--red-btn); } }
 
 /* ---------- next button ---------- */
-.stop { padding-bottom: max(5rem, calc(4.4rem + env(safe-area-inset-bottom, 0px))); }
+.stop { padding-bottom: calc(max(5rem, calc(4.4rem + env(safe-area-inset-bottom, 0px))) + var(--bar)); }
 .stop.intro { padding-bottom: max(1.75rem, calc(1rem + env(safe-area-inset-bottom, 0px))); }
 .nx {
   position: absolute;
   left: 0;
   right: var(--rail);
-  bottom: max(1.1rem, calc(.6rem + env(safe-area-inset-bottom, 0px)));
+  bottom: calc(max(1.1rem, calc(.6rem + env(safe-area-inset-bottom, 0px))) + var(--bar));
   display: flex;
   justify-content: center;
   pointer-events: none;
@@ -530,11 +534,11 @@ canvas.confetti { position: absolute; inset: 0; width: 100%; height: 100%; point
 }
 
 /* ---------- swipe hint ---------- */
-.stop.intro { padding-bottom: max(4.25rem, calc(3.25rem + env(safe-area-inset-bottom, 0px))); }
+.stop.intro { padding-bottom: calc(max(4.25rem, calc(3.25rem + env(safe-area-inset-bottom, 0px))) + var(--bar)); }
 .stop > .hint:not(.art):not(.scrim) {
   position: absolute;
   left: 50%;
-  bottom: max(.75rem, calc(.25rem + env(safe-area-inset-bottom, 0px)));
+  bottom: calc(max(.75rem, calc(.25rem + env(safe-area-inset-bottom, 0px))) + var(--bar));
   width: 2.75rem;
   max-width: none;
   height: 2.75rem;
